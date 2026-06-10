@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oluwaseyi Toye — YouTube Script Writer & Content Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #1a1f2e;
+    --cream: #222840;
+    --accent: #c8873a;
+    --accent-dark: #a06828;
+    --muted: #8a90a2;
+    --rule: rgba(255,255,255,0.09);
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: #e8eaf0;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,31,46,0.92);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    color: #e8eaf0;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); font-style: italic; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 8px 20px;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent-dark) !important; color: #fff !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 64px;
+    overflow: hidden;
+  }
+  .hero-left {
+    padding: 80px 60px 80px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--accent);
+    display: block;
+  }
+  .hero-h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+    color: #e8eaf0;
+  }
+  .hero-h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 440px;
+    line-height: 1.7;
+    margin-bottom: 44px;
+  }
+  .hero-sub strong { color: #e8eaf0; font-weight: 500; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 14px 32px;
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid rgba(232,234,240,0.4);
+    color: #e8eaf0;
+    padding: 14px 32px;
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: rgba(232,234,240,0.1); border-color: #e8eaf0; }
+
+  .hero-stats {
+    display: flex; gap: 36px;
+    margin-top: 56px;
+    padding-top: 36px;
+    border-top: 1px solid var(--rule);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #e8eaf0;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  .hero-right {
+    background: var(--cream);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    padding: 60px 40px;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent, transparent 39px,
+      var(--rule) 39px, var(--rule) 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent, transparent 39px,
+      var(--rule) 39px, var(--rule) 40px
+    );
+  }
+  .hero-card {
+    position: relative; z-index: 2;
+    background: #252c42;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 40px;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 8px 8px 0 var(--accent);
+  }
+  .hero-card-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .hero-card blockquote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #e8eaf0;
+    margin-bottom: 24px;
+  }
+  .hero-card-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-weight: 700;
+    color: #fff;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .author-name { font-size: 0.875rem; font-weight: 500; color: #e8eaf0; }
+  .author-role { font-size: 0.75rem; color: var(--muted); }
+
+  .hero-card-divider { height: 1px; background: var(--rule); margin: 24px 0; }
+  .hero-card-tools {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .hero-card-tools span {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    margin: 3px 2px;
+    font-size: 0.7rem;
+  }
+
+  /* ─── SECTION SHELL ─── */
+  section { padding: 100px 80px; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  .section-h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    color: #e8eaf0;
+  }
+  .section-h2 em { font-style: italic; font-weight: 300; color: var(--accent); }
+  .section-intro {
+    color: var(--muted);
+    max-width: 560px;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  /* ─── WHO I HELP ─── */
+  .who-section { background: var(--cream); }
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    margin-top: 48px;
+    border: 2px solid rgba(255,255,255,0.12);
+  }
+  .who-card {
+    background: rgba(255,255,255,0.04);
+    padding: 32px 28px;
+    border-right: 1px solid var(--rule);
+    transition: background 0.2s, transform 0.15s;
+    cursor: default;
+  }
+  .who-card:last-child { border-right: none; }
+  .who-card:hover { background: var(--accent); }
+  .who-card:hover .who-icon,
+  .who-card:hover .who-title,
+  .who-card:hover .who-desc { color: #fff; }
+  .who-icon {
+    font-size: 1.6rem;
+    margin-bottom: 14px;
+    display: block;
+    transition: color 0.2s;
+  }
+  .who-title {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    transition: color 0.2s;
+    color: #e8eaf0;
+  }
+  .who-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+    transition: color 0.2s;
+  }
+
+  /* ─── PORTFOLIO ─── */
+  .portfolio-section { background: var(--paper); }
+  .port-tabs {
+    display: flex; gap: 0;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 2px;
+    overflow: hidden;
+    width: fit-content;
+    margin-bottom: 48px;
+  }
+  .port-tab {
+    padding: 10px 28px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.2s, color 0.2s;
+    font-family: var(--sans);
+  }
+  .port-tab:last-child { border-right: none; }
+  .port-tab.active { background: var(--accent); color: #fff; }
+  .port-tab:hover:not(.active) { background: rgba(255,255,255,0.06); color: #e8eaf0; }
+
+  .port-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .port-panel { display: none; }
+  .port-panel.active { display: block; }
+
+  .script-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--cream);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .script-card:hover { box-shadow: 6px 6px 0 var(--accent); transform: translate(-2px, -2px); }
+  .script-thumb {
+    width: 100%; aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    background: var(--cream);
+  }
+  .script-thumb-placeholder {
+    width: 100%; aspect-ratio: 16/9;
+    background: linear-gradient(135deg, var(--ink) 0%, #2a2a2a 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .script-thumb-placeholder .yt-play {
+    width: 54px; height: 54px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    z-index: 2;
+  }
+  .script-thumb-placeholder .yt-title {
+    position: absolute;
+    bottom: 12px; left: 12px; right: 12px;
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1.3;
+    z-index: 2;
+  }
+  .script-thumb-placeholder::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+  }
+  .script-body { padding: 24px; }
+  .script-type {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .script-title {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    color: #e8eaf0;
+  }
+  .script-excerpt {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+    font-style: italic;
+    border-left: 2px solid var(--accent);
+    padding-left: 12px;
+    margin-bottom: 16px;
+  }
+  .script-meta {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .script-tag {
+    font-size: 0.68rem;
+    padding: 3px 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .script-link {
+    display: block;
+    margin-top: 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .script-link::after { content: '→'; }
+  .script-link:hover { color: #e8eaf0; }
+
+  /* ─── PROCESS ─── */
+  .process-section { background: var(--ink); color: var(--paper); }
+  .process-section .section-label { color: var(--accent); }
+  .process-section .section-label::before { background: var(--accent); }
+  .process-section .section-h2 { color: var(--paper); }
+  .process-section .section-h2 em { color: var(--accent); }
+  .process-section .section-intro { color: rgba(245,240,232,0.6); max-width: 100%; }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid rgba(245,240,232,0.15);
+    margin-top: 0;
+  }
+  .process-step {
+    padding: 44px 36px;
+    border-right: 1px solid rgba(245,240,232,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+  .process-step:last-child { border-right: none; }
+  .process-step::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -20px; right: 20px;
+    font-family: var(--serif);
+    font-size: 7rem;
+    font-weight: 900;
+    color: rgba(245,240,232,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .process-icon {
+    width: 44px; height: 44px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 24px;
+    color: var(--accent);
+  }
+  .process-step-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 12px;
+  }
+  .process-step-desc {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.65;
+  }
+
+  /* ─── USP ─── */
+  .usp-section {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .usp-left {
+    padding: 100px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .usp-right {
+    background: #0d1117;
+    padding: 100px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .usp-right .section-label { color: var(--accent); }
+  .usp-right .section-label::before { background: var(--accent); }
+  .usp-right .section-h2 { color: var(--paper); }
+  .usp-right .section-h2 em { color: var(--accent); }
+
+  .usp-pillars {
+    display: flex; flex-direction: column; gap: 24px;
+    margin-top: 40px;
+  }
+  .usp-pillar {
+    display: flex; gap: 16px;
+    align-items: flex-start;
+  }
+  .usp-pillar-num {
+    font-family: var(--serif);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 28px;
+    padding-top: 2px;
+  }
+  .usp-pillar-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--paper);
+    margin-bottom: 4px;
+  }
+  .usp-pillar-desc {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.6;
+  }
+
+  .usp-manifesto {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    color: #e8eaf0;
+    margin-bottom: 28px;
+  }
+  .usp-manifesto strong { font-weight: 700; font-style: normal; color: var(--accent); }
+  .usp-tagline {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 420px;
+  }
+
+  /* ─── SERVICES ─── */
+  .services-section { background: var(--paper); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .service-card {
+    border: 1.5px solid rgba(255,255,255,0.12);
+    padding: 44px 36px;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+    cursor: default;
+    background: var(--cream);
+  }
+  .service-card:hover { background: var(--accent); border-color: var(--accent); }
+  .service-card:hover .service-title,
+  .service-card:hover .service-price,
+  .service-card:hover .service-desc,
+  .service-card:hover .service-include-title { color: #fff; }
+  .service-card:hover .service-item { color: rgba(255,255,255,0.85); }
+  .service-card:hover .service-item::before { background: #fff; }
+  .service-card:hover .service-badge { background: #fff; color: var(--accent); }
+  .service-badge {
+    position: absolute; top: 0; right: 0;
+    background: var(--accent);
+    color: var(--paper);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-bottom-left-radius: 2px;
+    transition: background 0.25s;
+  }
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .service-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    transition: color 0.25s;
+    color: #e8eaf0;
+  }
+  .service-price {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+    transition: color 0.25s;
+  }
+  .service-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 24px;
+    transition: color 0.25s;
+  }
+  .service-include-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    transition: color 0.25s;
+  }
+  .service-list { list-style: none; }
+  .service-item {
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding: 5px 0;
+    padding-left: 16px;
+    position: relative;
+    transition: color 0.25s;
+    line-height: 1.4;
+  }
+  .service-item::before {
+    content: '';
+    position: absolute; left: 0; top: 12px;
+    width: 5px; height: 1px;
+    background: var(--accent);
+    transition: background 0.25s;
+  }
+
+  /* ─── ABOUT STRIP ─── */
+  .about-section {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; padding: 100px 80px;
+    align-items: center;
+  }
+  .about-photo-frame {
+    position: relative;
+    aspect-ratio: 4/5;
+    max-width: 400px;
+  }
+  .about-photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: 16px -16px -16px 16px;
+    border: 2px solid var(--accent);
+    border-radius: 2px;
+    z-index: 0;
+  }
+  .about-photo-inner {
+    position: relative; z-index: 1;
+    width: 100%; height: 100%;
+    background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-initials {
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(200,135,58,0.3);
+    letter-spacing: -0.05em;
+  }
+  .about-name-overlay {
+    position: absolute;
+    bottom: 24px; left: 24px;
+    background: var(--accent);
+    color: var(--paper);
+    padding: 10px 18px;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .about-text .section-h2 { margin-bottom: 24px; }
+  .about-para {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+  .about-para strong { color: #e8eaf0; font-weight: 600; }
+  .philosophy-box {
+    margin-top: 32px;
+    padding: 24px 28px;
+    border-left: 3px solid var(--accent);
+    background: rgba(255,255,255,0.04);
+  }
+  .philosophy-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .philosophy-text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #e8eaf0;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    background: var(--ink);
+    text-align: center;
+    padding: 120px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-section::before {
+    content: 'HIRE';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--serif);
+    font-size: 20vw;
+    font-weight: 900;
+    color: rgba(255,255,255,0.025);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .contact-section .section-label { justify-content: center; color: var(--accent); }
+  .contact-section .section-label::before { background: var(--accent); }
+  .contact-section .section-h2 { color: var(--paper); margin: 0 auto 20px; }
+  .contact-section .section-h2 em { color: var(--accent); }
+  .contact-sub {
+    color: rgba(245,240,232,0.55);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+  }
+  .contact-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .contact-btns .btn-primary {
+    background: var(--accent);
+    font-size: 0.9rem;
+    padding: 16px 40px;
+    color: #fff;
+  }
+  .contact-btns .btn-primary:hover { background: var(--accent-dark); }
+  .contact-btns .btn-outline {
+    border-color: rgba(232,234,240,0.3);
+    color: #e8eaf0;
+    font-size: 0.9rem;
+    padding: 16px 40px;
+  }
+  .contact-btns .btn-outline:hover { background: rgba(232,234,240,0.1); border-color: #e8eaf0; }
+  .contact-details {
+    margin-top: 52px;
+    display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+  }
+  .contact-item {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.45);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .contact-item a { color: rgba(245,240,232,0.7); text-decoration: none; }
+  .contact-item a:hover { color: var(--accent); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080808;
+    padding: 28px 80px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.3);
+  }
+  .footer-back {
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-back:hover { color: var(--accent); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+  .hero-h1 { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-sub { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-btns { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-stats { animation: fadeUp 0.6s 0.4s ease both; }
+  .hero-card { animation: fadeUp 0.7s 0.25s ease both; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { min-height: 400px; padding: 60px 40px; }
+    .hero-left { padding: 80px 40px; }
+    .usp-section { grid-template-columns: 1fr; }
+    .usp-left, .usp-right { padding: 80px 40px; }
+    .about-section { grid-template-columns: 1fr; }
+    .about-photo-frame { max-width: 280px; aspect-ratio: 1; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .process-step { border-bottom: 1px solid rgba(245,240,232,0.12); }
+    .port-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero-left { padding: 60px 24px; }
+    .hero-right { padding: 40px 24px; }
+    .contact-section { padding: 80px 24px; }
+    .about-section { padding: 70px 24px; gap: 40px; }
+    .usp-left, .usp-right { padding: 70px 24px; }
+    footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    .port-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a class="nav-logo" href="#">Oluwaseyi <span>Toye</span></a>
+  <ul class="nav-links">
+    <li><a href="#who">Who I Help</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">YouTube Script Writer & Content Strategist</div>
+    <h1 class="hero-h1">
+      Your Next Viral Video<br>Starts With the<br><em>Right Script.</em>
+    </h1>
+    <p class="hero-sub">
+      I write long-form and short-form YouTube scripts engineered around <strong>audience psychology, curiosity gaps, and retention frameworks</strong> — so viewers don't just watch. They stay.
+    </p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-primary">View Portfolio</a>
+      <a href="#contact" class="btn-outline">Hire Me</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Scripts Written</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Retention-Focused</div>
+      </div>
+      <div>
+        <div class="stat-num">L + S</div>
+        <div class="stat-label">Long & Short Form</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-label">Script Philosophy</div>
+      <blockquote>"Most scriptwriters focus on words. I focus on <em>what keeps people watching</em> — and engineering every line toward that."</blockquote>
+      <div class="hero-card-author">
+        <div class="author-avatar">OT</div>
+        <div>
+          <div class="author-name">Oluwaseyi Toye</div>
+          <div class="author-role">YouTube Script Writer · Open to Global Projects</div>
+        </div>
+      </div>
+      <div class="hero-card-divider"></div>
+      <div class="hero-card-tools">
+        <span>Business & Finance</span>
+        <span>Self-Improvement</span>
+        <span>AI & Tech</span>
+        <span>Faceless Channels</span>
+        <span>Documentary</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHO I HELP ─── -->
+<section class="who-section" id="who">
+  <div class="section-label">Who I Help</div>
+  <h2 class="section-h2">Built for <em>creators</em> who<br>are serious about growth.</h2>
+  <p class="section-intro">Whether you're launching a faceless channel or scaling an established brand presence, if your goal is retention and growth — we're a fit.</p>
+
+  <div class="who-grid">
+    <div class="who-card">
+      <span class="who-icon">🎭</span>
+      <div class="who-title">Faceless YouTube Channels</div>
+      <div class="who-desc">Narration-driven scripts built for high-retention without showing your face.</div>
+    </div>
+    <div class="who-card">
+      <span class="who-icon">📈</span>
+      <div class="who-title">Business & Finance Creators</div>
+      <div class="who-desc">Complex ideas broken down with clarity, authority, and storytelling hooks.</div>
+    </div>
+    <div class="who-card">
+      <span class="who-icon">🧠</span>
+      <div class="who-title">Self-Improvement Channels</div>
+      <div class="who-desc">Psychology-backed frameworks that connect with viewers on an emotional level.</div>
+    </div>
+    <div class="who-card">
+      <span class="who-icon">🎓</span>
+      <div class="who-title">Educational Creators</div>
+      <div class="who-desc">Clear, structured explainers that make audiences feel smart — and come back.</div>
+    </div>
+    <div class="who-card">
+      <span class="who-icon">🤖</span>
+      <div class="who-title">Tech & AI Channels</div>
+      <div class="who-desc">Accessible scripts that make emerging tech compelling to a broad audience.</div>
+    </div>
+    <div class="who-card">
+      <span class="who-icon">🏢</span>
+      <div class="who-title">Startup Founders & Brands</div>
+      <div class="who-desc">Thought leadership and brand storytelling that builds trust and audience.</div>
+    </div>
+    <div class="who-card">
+      <span class="who-icon">🌟</span>
+      <div class="who-title">Personal Brands</div>
+      <div class="who-desc">Your voice, amplified — authentic scripts aligned to your unique positioning.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PORTFOLIO ─── -->
+<section class="portfolio-section" id="portfolio">
+  <div class="section-label">Portfolio</div>
+  <h2 class="section-h2">Scripts that <em>performed.</em></h2>
+  <p class="section-intro">Every script below was written with a single objective: keep the viewer watching. Explore long-form documentaries and punchy short-form hooks.</p>
+
+  <div class="port-tabs">
+    <button class="port-tab active" onclick="switchTab('long')">Long-Form Scripts</button>
+    <button class="port-tab" onclick="switchTab('short')">Short-Form Scripts</button>
+  </div>
+
+  <!-- LONG FORM -->
+  <div class="port-panel active" id="panel-long">
+    <div class="port-grid">
+
+      <div class="script-card">
+        <img class="script-thumb" src="https://img.youtube.com/vi/sV9T69zzBhU/maxresdefault.jpg" alt="Broke vs Rich thumbnail" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="script-thumb-placeholder" style="display:none">
+          <div class="yt-play">▶</div>
+          <div class="yt-title">Broke vs Rich: The Decision That Changes Everything</div>
+        </div>
+        <div class="script-body">
+          <div class="script-type">Long-Form · Business Storytelling</div>
+          <div class="script-title">Broke vs Rich: The Decision That Changes Everything</div>
+          <div class="script-excerpt">"You are not a CEO. You are a high-priced janitor who happens to know how to code."</div>
+          <div class="script-meta">
+            <span class="script-tag">Contrarian Hook</span>
+            <span class="script-tag">Character-Driven</span>
+            <span class="script-tag">Curiosity Gap</span>
+            <span class="script-tag">Entrepreneurs</span>
+          </div>
+          <a href="https://youtu.be/sV9T69zzBhU" target="_blank" class="script-link">Watch Video</a>
+        </div>
+      </div>
+
+      <div class="script-card">
+        <img class="script-thumb" src="https://img.youtube.com/vi/v-L5o-AVeUw/maxresdefault.jpg" alt="Hard Work Won't Make You Rich thumbnail" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="script-thumb-placeholder" style="display:none">
+          <div class="yt-play">▶</div>
+          <div class="yt-title">Hard Work Won't Make You Rich (This Will)</div>
+        </div>
+        <div class="script-body">
+          <div class="script-type">Long-Form · Philosophical Video Essay</div>
+          <div class="script-title">Hard Work Won't Make You Rich (This Will)</div>
+          <div class="script-excerpt">"The poor sell their sweat. The elite buy leverage. Human energy is finite — the moment you stop sweating, you stop earning."</div>
+          <div class="script-meta">
+            <span class="script-tag">Asymmetric Hook</span>
+            <span class="script-tag">Parable Framework</span>
+            <span class="script-tag">Fourth-Wall Break</span>
+            <span class="script-tag">Hustle Culture</span>
+          </div>
+          <a href="https://youtu.be/v-L5o-AVeUw" target="_blank" class="script-link">Watch Video</a>
+        </div>
+      </div>
+
+      <div class="script-card">
+        <img class="script-thumb" src="https://img.youtube.com/vi/udGJW475zhg/maxresdefault.jpg" alt="Three Phases of Money thumbnail" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="script-thumb-placeholder" style="display:none">
+          <div class="yt-play">▶</div>
+          <div class="yt-title">The Three Phases of Money Everyone Goes Through</div>
+        </div>
+        <div class="script-body">
+          <div class="script-type">Long-Form · Financial Education</div>
+          <div class="script-title">The Three Phases of Money Everyone Goes Through</div>
+          <div class="script-excerpt">"You're not bad with money. You're just in a phase no one ever explains. Once you know your phase, money stops feeling personal — it becomes predictable."</div>
+          <div class="script-meta">
+            <span class="script-tag">Empathetic Hook</span>
+            <span class="script-tag">Phase Architecture</span>
+            <span class="script-tag">Behavioral Economics</span>
+            <span class="script-tag">Finance</span>
+          </div>
+          <a href="https://youtu.be/udGJW475zhg" target="_blank" class="script-link">Watch Video</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SHORT FORM -->
+  <div class="port-panel" id="panel-short">
+    <div class="port-grid">
+
+      <div class="script-card">
+        <img class="script-thumb" src="https://img.youtube.com/vi/BqZYFBoVYt0/maxresdefault.jpg" alt="Spanx script thumbnail" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="script-thumb-placeholder" style="display:none">
+          <div class="yt-play">▶</div>
+          <div class="yt-title">She Turned a $5,000 Loan Into a $1 Billion Brand</div>
+        </div>
+        <div class="script-body">
+          <div class="script-type">Short-Form · Business Storytelling</div>
+          <div class="script-title">She Turned a $5,000 Loan Into a $1 Billion Brand</div>
+          <div class="script-excerpt">"What if the most profitable business idea you'll ever have… is already living inside your frustration?"</div>
+          <div class="script-meta">
+            <span class="script-tag">Curiosity Hook</span>
+            <span class="script-tag">Origin Story</span>
+            <span class="script-tag">Founders</span>
+          </div>
+          <a href="https://youtube.com/shorts/BqZYFBoVYt0" target="_blank" class="script-link">Watch Short</a>
+        </div>
+      </div>
+
+      <div class="script-card">
+        <img class="script-thumb" src="https://img.youtube.com/vi/-jvo-CPqCco/maxresdefault.jpg" alt="Smartest Businesses script thumbnail" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="script-thumb-placeholder" style="display:none">
+          <div class="yt-play">▶</div>
+          <div class="yt-title">Why the Smartest Businesses Control Both Sides</div>
+        </div>
+        <div class="script-body">
+          <div class="script-type">Short-Form · Business Strategy</div>
+          <div class="script-title">Why the Smartest Businesses Control Both Sides</div>
+          <div class="script-excerpt">"He wasn't competing with the market… he was controlling the entire game."</div>
+          <div class="script-meta">
+            <span class="script-tag">Narrative Twist</span>
+            <span class="script-tag">Revelation Structure</span>
+            <span class="script-tag">Strategy</span>
+          </div>
+          <a href="https://youtube.com/shorts/-jvo-CPqCco" target="_blank" class="script-link">Watch Short</a>
+        </div>
+      </div>
+
+      <div class="script-card">
+        <img class="script-thumb" src="https://img.youtube.com/vi/xwoL4mb7wIs/maxresdefault.jpg" alt="Amazon Bezos script thumbnail" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="script-thumb-placeholder" style="display:none">
+          <div class="yt-play">▶</div>
+          <div class="yt-title">Why Amazon Was Never Really a Bookstore</div>
+        </div>
+        <div class="script-body">
+          <div class="script-type">Short-Form · Entrepreneur Mindset</div>
+          <div class="script-title">Why Amazon Was Never Really a Bookstore</div>
+          <div class="script-excerpt">"The books were never the point. The garage was just the starting line. The vision was the entire race."</div>
+          <div class="script-meta">
+            <span class="script-tag">Reframe Hook</span>
+            <span class="script-tag">Systems Thinking</span>
+            <span class="script-tag">Vision</span>
+          </div>
+          <a href="https://youtube.com/shorts/xwoL4mb7wIs" target="_blank" class="script-link">Watch Short</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROCESS ─── -->
+<section class="process-section" id="process">
+  <div class="section-label">My Process</div>
+  <h2 class="section-h2">How every <em>script</em> gets built.</h2>
+  <p class="section-intro" style="margin-bottom: 52px;">A repeatable system that produces high-retention scripts — not once, but consistently.</p>
+
+  <div class="process-grid">
+    <div class="process-step" data-num="01">
+      <div class="process-icon">🔍</div>
+      <div class="process-step-title">Research</div>
+      <div class="process-step-desc">I study your niche, audience psychology, top-performing competitors, and what's already working — then find the gap your script can own.</div>
+    </div>
+    <div class="process-step" data-num="02">
+      <div class="process-icon">🎯</div>
+      <div class="process-step-title">Strategy</div>
+      <div class="process-step-desc">I identify the strongest hook angle, build the retention structure, and map the emotional journey before a single word of script is written.</div>
+    </div>
+    <div class="process-step" data-num="03">
+      <div class="process-icon">✍️</div>
+      <div class="process-step-title">Writing</div>
+      <div class="process-step-desc">I craft the full script using open loops, curiosity gaps, storytelling frameworks, and the psychological principles that govern why people keep watching.</div>
+    </div>
+    <div class="process-step" data-num="04">
+      <div class="process-icon">⚡</div>
+      <div class="process-step-title">Optimization</div>
+      <div class="process-step-desc">I refine pacing, tighten hooks, sharpen transitions, and stress-test every scene break against a single standard: does this earn the next 10 seconds?</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── USP ─── -->
+<section class="usp-section" id="approach">
+  <div class="usp-left">
+    <div class="section-label">Why It's Different</div>
+    <h2 class="section-h2">Systems-Based<br><em>Storytelling.</em></h2>
+    <p class="usp-manifesto">"Most writers focus on<br><strong>words.</strong><br>I focus on what keeps people <strong>watching."</strong></p>
+    <p class="usp-tagline">Every script I write is engineered — not just written. That means a structured retention architecture underneath every piece of content, not just good sentences.</p>
+  </div>
+  <div class="usp-right">
+    <div class="section-label">The Four Pillars</div>
+    <h2 class="section-h2">How I <em>engineer</em><br>your script.</h2>
+    <div class="usp-pillars">
+      <div class="usp-pillar">
+        <div class="usp-pillar-num">01</div>
+        <div>
+          <div class="usp-pillar-title">Curiosity Gaps</div>
+          <div class="usp-pillar-desc">Questions planted early that can only be answered by watching further. The viewer's brain is wired to close open loops — so we open them deliberately.</div>
+        </div>
+      </div>
+      <div class="usp-pillar">
+        <div class="usp-pillar-num">02</div>
+        <div>
+          <div class="usp-pillar-title">Open Loops</div>
+          <div class="usp-pillar-desc">Multiple narrative threads running simultaneously, so there's always an unresolved promise keeping the viewer engaged.</div>
+        </div>
+      </div>
+      <div class="usp-pillar">
+        <div class="usp-pillar-num">03</div>
+        <div>
+          <div class="usp-pillar-title">Storytelling Frameworks</div>
+          <div class="usp-pillar-desc">Proven narrative architectures — contrast, revelation, transformation — applied to every video structure for maximum emotional pull.</div>
+        </div>
+      </div>
+      <div class="usp-pillar">
+        <div class="usp-pillar-num">04</div>
+        <div>
+          <div class="usp-pillar-title">Retention Principles</div>
+          <div class="usp-pillar-desc">Every 30 seconds earns the next. Scripts are stress-tested at the scene level to ensure no exit ramp goes unblocked.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section class="services-section" id="services">
+  <div class="section-label">Services</div>
+  <h2 class="section-h2">What you can <em>hire</em> me for.</h2>
+  <p class="section-intro">Three focused offerings — each built around a specific type of content and what it needs to perform.</p>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <span class="service-badge">Most Popular</span>
+      <span class="service-icon">📜</span>
+      <div class="service-title">Long-Form Script</div>
+      <div class="service-price">YouTube · Documentary · Explainer</div>
+      <div class="service-desc">Full long-form YouTube scripts engineered for watch time, subscriber growth, and channel authority. Ideal for business, finance, and self-improvement channels.</div>
+      <div class="service-include-title">Includes</div>
+      <ul class="service-list">
+        <li class="service-item">Niche & competitor research</li>
+        <li class="service-item">Hook strategy & script outline</li>
+        <li class="service-item">Full script (1,500–5,000 words)</li>
+        <li class="service-item">Retention structure review</li>
+        <li class="service-item">One round of revisions</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">⚡</span>
+      <div class="service-title">Short-Form Script</div>
+      <div class="service-price">YouTube Shorts · Reels · TikTok</div>
+      <div class="service-desc">Punchy, scroll-stopping short-form scripts built around a single hook, tight retention structure, and a clear CTA. Every second earns the next.</div>
+      <div class="service-include-title">Includes</div>
+      <ul class="service-list">
+        <li class="service-item">Hook (first 3 seconds)</li>
+        <li class="service-item">Full body script (60–180 secs)</li>
+        <li class="service-item">CTA + retention checkpoints</li>
+        <li class="service-item">Platform-specific formatting</li>
+        <li class="service-item">One round of revisions</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🗺️</span>
+      <div class="service-title">Content Strategy</div>
+      <div class="service-price">Channel-Level Planning</div>
+      <div class="service-desc">For creators who need more than a one-off script — a full content architecture that builds audience systematically over time.</div>
+      <div class="service-include-title">Includes</div>
+      <ul class="service-list">
+        <li class="service-item">Channel audit & niche positioning</li>
+        <li class="service-item">30-day content calendar</li>
+        <li class="service-item">Title & thumbnail strategy</li>
+        <li class="service-item">Hook bank (10+ tested angles)</li>
+        <li class="service-item">Monthly strategy session</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section class="about-section" id="about">
+  <div class="about-photo-frame">
+    <div class="about-photo-inner">
+      <div class="about-initials">OT</div>
+    </div>
+    <div class="about-name-overlay">Oluwaseyi Toye</div>
+  </div>
+
+  <div class="about-text">
+    <div class="section-label">About</div>
+    <h2 class="section-h2">The mind behind<br>the <em>scripts.</em></h2>
+    <p class="about-para">I'm Oluwaseyi Toye — a YouTube script writer and content strategist specialising in <strong>long-form and short-form content for faceless channels, business creators, and personal brands.</strong></p>
+    <p class="about-para">I don't just write scripts. I study why viewers stay, where they leave, and how to engineer every line to earn the next one. That's the standard every piece of work gets held to.</p>
+    <div class="philosophy-box">
+      <div class="philosophy-label">Writing Philosophy</div>
+      <div class="philosophy-text">"The best script is invisible. All the viewer knows is that they couldn't stop watching."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Work With Me</div>
+  <h2 class="section-h2" style="max-width: 600px;">Ready to write something<br>people <em>can't stop watching?</em></h2>
+  <p class="contact-sub">Send me a message with your channel, your idea, and what you're trying to achieve. I'll get back within 24 hours.</p>
+  <div class="contact-btns">
+    <a href="mailto:toyeoluwaseyi@gmail.com" class="btn-primary">Email Me Directly</a>
+  </div>
+  <div class="contact-details">
+    <span class="contact-item">✉ <a href="mailto:toyeoluwaseyi@gmail.com">toyeoluwaseyi@gmail.com</a></span>
+    <span class="contact-item">📍 Open to Global Projects</span>
+    <span class="contact-item">⚡ 24hr Response Time</span>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <span class="footer-copy">© 2026 Oluwaseyi Toye · YouTube Script Writer & Content Strategist</span>
+</footer>
+
+<script>
+  function switchTab(type) {
+    document.querySelectorAll('.port-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.port-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + type).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.script-card, .who-card, .service-card, .process-step').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, background 0.25s, box-shadow 0.2s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
